@@ -17,7 +17,63 @@ import Reactt from "../../../../../src/assets/REACT.png";
 
 import "./AboutMeSkillsPage.css";
 
+// =====================================
+// GENERATIVE AI ICON GENERATOR
+// =====================================
+
+const createAIIcon = (label, color) => {
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#202033"/>
+          <stop offset="100%" stop-color="#080810"/>
+        </linearGradient>
+      </defs>
+
+      <rect
+        x="8"
+        y="8"
+        width="240"
+        height="240"
+        rx="48"
+        fill="url(#bg)"
+        stroke="${color}"
+        stroke-width="8"
+      />
+
+      <circle
+        cx="128"
+        cy="128"
+        r="85"
+        fill="${color}"
+        opacity="0.12"
+      />
+
+      <text
+        x="128"
+        y="145"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        fill="${color}"
+        font-family="Arial, sans-serif"
+        font-size="${label.length > 5 ? 38 : label.length > 3 ? 48 : 65}"
+        font-weight="bold"
+      >
+        ${label}
+      </text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+};
+
+// =====================================
+// SKILLS
+// =====================================
+
 const skills = [
+  // Frontend
   {
     name: "HTML",
     icon: html,
@@ -53,6 +109,8 @@ const skills = [
     icon: redux,
     glow: "#764abc",
   },
+
+  // Backend
   {
     name: "Node.js",
     icon: node,
@@ -77,6 +135,41 @@ const skills = [
     name: "Docker",
     icon: docker,
     glow: "#2496ed",
+  },
+
+  // =====================================
+  // GENERATIVE AI
+  // =====================================
+
+  {
+    name: "LLMs",
+    icon: createAIIcon("LLM", "#10a37f"),
+    glow: "#10a37f",
+  },
+  {
+    name: "LangChain",
+    icon: createAIIcon("LC", "#4ade80"),
+    glow: "#4ade80",
+  },
+  {
+    name: "LangGraph",
+    icon: createAIIcon("LG", "#22c55e"),
+    glow: "#22c55e",
+  },
+  {
+    name: "MCP",
+    icon: createAIIcon("MCP", "#a78bfa"),
+    glow: "#a78bfa",
+  },
+  {
+    name: "Tool Calling",
+    icon: createAIIcon("TC", "#38bdf8"),
+    glow: "#38bdf8",
+  },
+  {
+    name: "AI Chatbots",
+    icon: createAIIcon("AI", "#f97316"),
+    glow: "#f97316",
   },
 ];
 
@@ -111,7 +204,9 @@ const AboutMeSkillsPage = () => {
       1000,
     );
 
-    camera.position.set(0, 0, 38);
+    camera.position.set(10, 0, 0);
+
+    camera.lookAt(0, 0, -1);
 
     // =====================================
     // 3. RENDERER
@@ -192,9 +287,10 @@ const AboutMeSkillsPage = () => {
     const coreGeometry = new THREE.SphereGeometry(1.4, 32, 32);
 
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: "#6d28d9",
+      color: "orange",
       transparent: true,
       opacity: 0.85,
+      wireframe:true
     });
 
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
@@ -228,30 +324,32 @@ const AboutMeSkillsPage = () => {
     let selectedLogo = null;
 
     // =====================================
-    // 8. POSITION ALL 12 LOGOS
+    // 8. POSITION ALL 18 LOGOS
     // =====================================
 
-    // Four columns and three rows.
-    // Small position changes give the layout
-    // a natural floating-universe appearance.
-
-    const columns = 4;
-    const spacingX = 8.5;
-    const spacingY = 7.5;
+    // Four columns and five rows.
 
     function getLogoPosition(index) {
-      const column = index % columns;
+      const total = skills.length;
 
-      const row = Math.floor(index / columns);
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
 
-      const x =
-        (column - (columns - 1) / 2) * spacingX + (Math.random() - 0.5) * 1.2;
+      const y = 1 - (index / (total - 1)) * 2;
 
-      const y = (1 - row) * spacingY + (Math.random() - 0.5) * 1.2;
+      const radius = Math.sqrt(1 - y * y);
 
-      const z = (Math.random() - 0.5) * 5;
+      const theta = goldenAngle * index;
 
-      return new THREE.Vector3(x, y, z);
+      const x = Math.cos(theta) * radius;
+      const z = Math.sin(theta) * radius;
+
+      const universeRadius = 20;
+
+      return new THREE.Vector3(
+        x * universeRadius,
+        y * universeRadius,
+        z * universeRadius,
+      );
     }
 
     // =====================================
@@ -506,16 +604,18 @@ const AboutMeSkillsPage = () => {
 
   return (
     <section className="coding-universe">
-      {" "}
       <div ref={mountRef} className="coding-universe-canvas" />
+
       <div className="universe-label">
         <span className="universe-status-dot" />
 
         <span>INTERACTIVE TECH UNIVERSE</span>
       </div>
+
       <div className="universe-tooltip">
         <span ref={tooltipRef} className="universe-tooltip-text" />
       </div>
+
       <div className="universe-instructions">
         <span>DRAG TO EXPLORE</span>
 
