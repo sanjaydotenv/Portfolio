@@ -284,10 +284,10 @@ const AboutMeSkillsPage = () => {
     // 6. CENTER ENERGY CORE
     // =====================================
 
-    const coreGeometry = new THREE.SphereGeometry(1.4, 32, 32);
+    const coreGeometry = new THREE.SphereGeometry(9, 10, 10);
 
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: "orange",
+      color: "#5dfb2b",
       transparent: true,
       opacity: 0.85,
       wireframe:true
