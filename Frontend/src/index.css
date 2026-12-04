@@ -12,11 +12,11 @@
 }
 
 @keyframes marquee {
-  from {
+  to {
     transform: translateX(0);
   }
 
-  to {
+  from {
     transform: translateX(-33.333333%);
     background-color: rgb(220, 18, 18);
   }
@@ -48,4 +48,153 @@
 /* Internet Explorer */
 * {
   -ms-overflow-style: none;
+}
+
+/* ================================
+   REVIEW MARQUEE
+================================ */
+
+.review-marquee {
+  --marquee-speed: 15s;
+  --review-bg: #000000;
+
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Infinite Track */
+
+.review-marquee-track {
+  animation: review-marquee var(--marquee-speed) linear infinite;
+  will-change: transform;
+}
+
+/* Each Group */
+
+.review-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Pause on Hover */
+
+.review-marquee:hover .review-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Card */
+
+.review-card {
+  min-height: 270px;
+  height: 100%;
+}
+
+/* Infinite Animation */
+
+@keyframes review-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================================
+   BLUE EDGE FADE
+================================ */
+
+.review-fade-left {
+  background: linear-gradient(
+    to right,
+    var(--review-bg) 0%,
+    rgba(0, 0, 0, 0.95) 20%,
+    rgba(0, 0, 0, 0.75) 45%,
+    rgba(0, 0, 0, 0.3) 75%,
+    transparent 100%
+  );
+}
+
+/* Blue glow inside left edge */
+
+.review-fade-left::after {
+  content: "";
+  position: absolute;
+
+  left: -30px;
+  top: 50%;
+
+  width: 70px;
+  height: 220px;
+
+  transform: translateY(-50%);
+
+  background: rgba(37, 99, 235, 0.16);
+  filter: blur(45px);
+
+  pointer-events: none;
+}
+
+/* Right Fade */
+
+.review-fade-right {
+  background: linear-gradient(
+    to left,
+    var(--review-bg) 0%,
+    rgba(0, 0, 0, 0.95) 20%,
+    rgba(0, 0, 0, 0.75) 45%,
+    rgba(0, 0, 0, 0.3) 75%,
+    transparent 100%
+  );
+}
+
+/* Blue glow inside right edge */
+
+.review-fade-right::after {
+  content: "";
+  position: absolute;
+
+  right: -30px;
+  top: 50%;
+
+  width: 70px;
+  height: 220px;
+
+  transform: translateY(-50%);
+
+  background: rgba(37, 99, 235, 0.16);
+  filter: blur(45px);
+
+  pointer-events: none;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 640px) {
+  .review-marquee {
+    --marquee-speed: 45s;
+  }
+
+  .review-card {
+    min-height: 250px;
+  }
+
+  .review-fade-left::after,
+  .review-fade-right::after {
+    width: 35px;
+    height: 160px;
+
+    filter: blur(30px);
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee-track {
+    animation: none;
+  }
 }

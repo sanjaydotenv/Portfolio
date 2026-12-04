@@ -5,6 +5,7 @@ import AboutMePage from "./feature/portfolio/ui/pages/AboutMePage";
 import ProjectPage from "./feature/portfolio/ui/pages/ProjectPage";
 import ContactPage from "./feature/portfolio/ui/pages/ContactPage";
 import Lenis from "lenis";
+import TestinomialsPage from "./feature/portfolio/ui/pages/TestinomialsPage";
 
 const App = () => {
   useEffect(() => {
@@ -37,6 +38,10 @@ const App = () => {
 
         <section id="about-me">
           <AboutMePage />
+        </section>
+
+         <section id="testimonials">
+          <TestinomialsPage />
         </section>
 
         <section id="work">
