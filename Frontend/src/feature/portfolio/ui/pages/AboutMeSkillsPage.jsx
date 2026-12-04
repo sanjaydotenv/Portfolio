@@ -137,10 +137,7 @@ const skills = [
     glow: "#2496ed",
   },
 
-  // =====================================
-  // GENERATIVE AI
-  // =====================================
-
+  // Generative AI
   {
     name: "LLMs",
     icon: createAIIcon("LLM", "#10a37f"),
@@ -172,6 +169,10 @@ const skills = [
     glow: "#f97316",
   },
 ];
+
+// =====================================
+// MAIN COMPONENT
+// =====================================
 
 const AboutMeSkillsPage = () => {
   const mountRef = useRef(null);
@@ -284,34 +285,214 @@ const AboutMeSkillsPage = () => {
     // 6. CENTER ENERGY CORE
     // =====================================
 
-    const coreGeometry = new THREE.SphereGeometry(9, 10, 10);
+    const coreGeometry = new THREE.BoxGeometry(6.2, 6.2, 6.2);
 
     const coreMaterial = new THREE.MeshBasicMaterial({
       color: "#5dfb2b",
       transparent: true,
-      opacity: 0.85,
-      wireframe:true
+      opacity: 0.22,
+      wireframe: true,
     });
 
     const core = new THREE.Mesh(coreGeometry, coreMaterial);
 
     scene.add(core);
 
-    const coreLight = new THREE.PointLight("#7c3aed", 25, 70);
+    const coreLight = new THREE.PointLight("#7c3aed", 35, 70);
 
     coreLight.position.set(0, 0, 0);
 
     scene.add(coreLight);
 
     // =====================================
-    // 7. LOGO GROUP
+    // 7. LIGHTING
+    // =====================================
+
+    scene.add(new THREE.AmbientLight("#ffffff", 1.1));
+
+    const mirrorLight = new THREE.PointLight("#8be9fd", 28, 45);
+
+    mirrorLight.position.set(8, 6, 10);
+
+    scene.add(mirrorLight);
+
+    // =====================================
+    // 8. MIRROR BOX
+    // =====================================
+
+    const mirrorBox = new THREE.Group();
+
+    scene.add(mirrorBox);
+
+    const textureLoader = new THREE.TextureLoader();
+
+    const mirrorSize = 6;
+
+    const mirrorHalf = mirrorSize / 2;
+
+    // Mirror material
+    const mirrorMaterial = new THREE.MeshPhysicalMaterial({
+      color: "#111827",
+      metalness: 0.92,
+      roughness: 0.16,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08,
+      transparent: true,
+      opacity: 0.72,
+      side: THREE.DoubleSide,
+    });
+
+    const mirrorCube = new THREE.Mesh(
+      new THREE.BoxGeometry(mirrorSize, mirrorSize, mirrorSize),
+      mirrorMaterial,
+    );
+
+    mirrorBox.add(mirrorCube);
+
+    // =====================================
+    // 9. MIRROR BOX EDGES
+    // =====================================
+
+    const mirrorEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(
+        new THREE.BoxGeometry(
+          mirrorSize + 0.04,
+          mirrorSize + 0.04,
+          mirrorSize + 0.04,
+        ),
+      ),
+      new THREE.LineBasicMaterial({
+        color: "#8be9fd",
+        transparent: true,
+        opacity: 0.9,
+      }),
+    );
+
+    mirrorBox.add(mirrorEdges);
+
+    // =====================================
+    // 10. MIRROR BOX FACES
+    // =====================================
+
+    const mirrorFaces = [
+      {
+        position: [0, 0, mirrorHalf + 0.035],
+        rotation: [0, 0, 0],
+      },
+      {
+        position: [0, 0, -mirrorHalf - 0.035],
+        rotation: [0, Math.PI, 0],
+      },
+      {
+        position: [mirrorHalf + 0.035, 0, 0],
+        rotation: [0, Math.PI / 2, 0],
+      },
+      {
+        position: [-mirrorHalf - 0.035, 0, 0],
+        rotation: [0, -Math.PI / 2, 0],
+      },
+      {
+        position: [0, mirrorHalf + 0.035, 0],
+        rotation: [-Math.PI / 2, 0, 0],
+      },
+      {
+        position: [0, -mirrorHalf - 0.035, 0],
+        rotation: [Math.PI / 2, 0, 0],
+      },
+    ];
+
+    // =====================================
+    // 11. ICONS ON MIRROR BOX
+    // =====================================
+
+    const mirrorIconSize = 1.12;
+
+    const mirrorIconOffsets = [-1.55, 0, 1.55];
+
+    skills.forEach((skill, index) => {
+      textureLoader.load(
+        skill.icon,
+
+        (texture) => {
+          if (disposed) {
+            texture.dispose();
+            return;
+          }
+
+          texture.colorSpace = THREE.SRGBColorSpace;
+
+          texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+          const faceIndex = Math.floor(index / 3);
+
+          const iconIndex = index % 3;
+
+          const face = mirrorFaces[faceIndex];
+
+          const offset = mirrorIconOffsets[iconIndex];
+
+          // Main icon
+          const iconPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(mirrorIconSize, mirrorIconSize),
+            new THREE.MeshBasicMaterial({
+              map: texture,
+              transparent: true,
+              opacity: 0.95,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+            }),
+          );
+
+          iconPlane.position.set(...face.position);
+
+          iconPlane.rotation.set(...face.rotation);
+
+          iconPlane.translateX(offset);
+
+          mirrorBox.add(iconPlane);
+
+          // =====================================
+          // ICON REFLECTION
+          // =====================================
+
+          const reflection = new THREE.Mesh(
+            new THREE.PlaneGeometry(mirrorIconSize, mirrorIconSize * 0.58),
+            new THREE.MeshBasicMaterial({
+              map: texture,
+              transparent: true,
+              opacity: 0.2,
+              depthWrite: false,
+              side: THREE.DoubleSide,
+              color: "#b8d9e8",
+            }),
+          );
+
+          reflection.position.copy(iconPlane.position);
+
+          reflection.rotation.copy(iconPlane.rotation);
+
+          reflection.translateY(-0.78);
+
+          reflection.scale.y = -1;
+
+          mirrorBox.add(reflection);
+        },
+
+        undefined,
+
+        (error) => {
+          console.error(`Failed to load mirror icon ${skill.name}:`, error);
+        },
+      );
+    });
+
+    // =====================================
+    // 12. FLOATING LOGO GROUP
     // =====================================
 
     const logoGroup = new THREE.Group();
 
     scene.add(logoGroup);
-
-    const textureLoader = new THREE.TextureLoader();
 
     const raycaster = new THREE.Raycaster();
 
@@ -324,10 +505,8 @@ const AboutMeSkillsPage = () => {
     let selectedLogo = null;
 
     // =====================================
-    // 8. POSITION ALL 18 LOGOS
+    // 13. LOGO POSITION
     // =====================================
-
-    // Four columns and five rows.
 
     function getLogoPosition(index) {
       const total = skills.length;
@@ -341,6 +520,7 @@ const AboutMeSkillsPage = () => {
       const theta = goldenAngle * index;
 
       const x = Math.cos(theta) * radius;
+
       const z = Math.sin(theta) * radius;
 
       const universeRadius = 20;
@@ -353,7 +533,7 @@ const AboutMeSkillsPage = () => {
     }
 
     // =====================================
-    // 9. LOAD TECHNOLOGY LOGOS
+    // 14. LOAD FLOATING LOGOS
     // =====================================
 
     skills.forEach((skill, index) => {
@@ -395,7 +575,10 @@ const AboutMeSkillsPage = () => {
 
           clickableLogos.push(logo);
 
-          // Colored glow
+          // =====================================
+          // LOGO GLOW
+          // =====================================
+
           const glowMaterial = new THREE.SpriteMaterial({
             map: texture,
             color: new THREE.Color(skill.glow),
@@ -434,7 +617,7 @@ const AboutMeSkillsPage = () => {
     });
 
     // =====================================
-    // 10. CLICK LOGO TO SHOW ITS NAME
+    // 15. CLICK LOGO TO SHOW NAME
     // =====================================
 
     function handleLogoClick(event) {
@@ -442,7 +625,7 @@ const AboutMeSkillsPage = () => {
 
       pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
 
-      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
 
       raycaster.setFromCamera(pointer, camera);
 
@@ -468,7 +651,7 @@ const AboutMeSkillsPage = () => {
     renderer.domElement.addEventListener("click", handleLogoClick);
 
     // =====================================
-    // 11. ANIMATION
+    // 16. ANIMATION
     // =====================================
 
     const clock = new THREE.Clock();
@@ -480,19 +663,24 @@ const AboutMeSkillsPage = () => {
 
       const elapsedTime = clock.getElapsedTime();
 
-      // Starfield movement
+      // Background stars
       stars.rotation.y = elapsedTime * 0.006;
 
       stars.rotation.x = Math.sin(elapsedTime * 0.08) * 0.02;
 
-      // Center core movement
+      // Mirror box rotation
+      mirrorBox.rotation.y = elapsedTime * 0.12;
+
+      mirrorBox.rotation.x = Math.sin(elapsedTime * 0.18) * 0.08;
+
+      // Core rotation
       core.rotation.y = elapsedTime * 0.3;
 
       const coreScale = 1.4 + Math.sin(elapsedTime * 1.5) * 0.08;
 
       core.scale.setScalar(coreScale);
 
-      // Logo floating animation
+      // Floating logos animation
       animatedLogos.forEach((item) => {
         const { object, originalPosition, phase, speed, amplitude } = item;
 
@@ -517,7 +705,7 @@ const AboutMeSkillsPage = () => {
 
         object.scale.set(currentSize, currentSize, 1);
 
-        // Glow follows the logo
+        // Glow animation
         const glow = object.userData.glow;
 
         if (glow) {
@@ -540,7 +728,7 @@ const AboutMeSkillsPage = () => {
     animate();
 
     // =====================================
-    // 12. RESPONSIVE RESIZE
+    // 17. RESPONSIVE RESIZE
     // =====================================
 
     function handleResize() {
@@ -560,7 +748,7 @@ const AboutMeSkillsPage = () => {
     window.addEventListener("resize", handleResize);
 
     // =====================================
-    // 13. CLEANUP
+    // 18. CLEANUP
     // =====================================
 
     return () => {
@@ -601,6 +789,10 @@ const AboutMeSkillsPage = () => {
       }
     };
   }, []);
+
+  // =====================================
+  // JSX
+  // =====================================
 
   return (
     <section className="coding-universe">
