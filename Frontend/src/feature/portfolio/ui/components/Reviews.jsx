@@ -66,7 +66,7 @@ const ReviewCard = ({ review }) => {
   const hasHalfStar = roundedRating % 1 === 0.5;
 
   return (
-    <article className="review-card group relative flex h-full flex-col rounded-2xl border border-white/[0.09] bg-[#080808] p-5 transition-all duration-500 hover:border-blue-500/30 hover:bg-[#0b0b0d] sm:p-7 md:p-8">
+    <article className="review-card group relative flex h-full flex-col rounded-2xl border border-white/[0.09] bg-[#080808] p-5 transition-all duration-500 hover:border-orange-500/30 hover:bg-[#0d0c0b] sm:p-7 md:p-8">
       {/* Subtle blue card glow */}
       <div className="pointer-events-none absolute inset-0 rounded-2xl bg-blue-500/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
