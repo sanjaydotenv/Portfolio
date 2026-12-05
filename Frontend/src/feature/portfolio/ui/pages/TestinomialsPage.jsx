@@ -3,7 +3,9 @@ import Marque from "../components/Marque";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reviews from "../components/Reviews";
 import ReviewForm from "../components/ReviewForm";
-import realState from "../../../../assets/real-estate.png"
+import realState from "../../../../assets/real-estate.png";
+import imageDental from "../../../../assets/image.png";
+import Homede from "../../../../assets/homede.png";
 
 import { FiArrowUpRight, FiX, FiMessageSquare } from "react-icons/fi";
 
@@ -129,10 +131,10 @@ const TestinomialsPage = () => {
                 <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
                   <a href="https://estatefflow.vercel.app/" target="_blank">
                     <img
-                    src={realState}
-                    alt="Real estate website project"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                      src={realState}
+                      alt="Real estate website project"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </a>
                 </div>
 
@@ -176,11 +178,16 @@ const TestinomialsPage = () => {
                 </div>
 
                 <div className="flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
-                  <img
-                    src="/projects/dental-clinic.png"
-                    alt="Dental clinic website project"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <a
+                    href="https://dentora-smoky-eta.vercel.app/"
+                    target="_blank"
+                  >
+                    <img
+                      src={imageDental}
+                      alt="Dental clinic website project"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </a>
                 </div>
 
                 <div className="mt-6">
@@ -223,11 +230,16 @@ const TestinomialsPage = () => {
                 </div>
 
                 <div className="flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
-                  <img
-                    src="/projects/home-decor.png"
-                    alt="Home and decor website project"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <a
+                    href="https://havenlyspaces-five.vercel.app/"
+                    target="_blank"
+                  >
+                    <img
+                      src={Homede}
+                      alt="Home and decor website project"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </a>
                 </div>
 
                 <div className="mt-6">
@@ -312,7 +324,6 @@ const TestinomialsPage = () => {
           </div>
         </div>
       )}
-
 
       {/* Modal Animation */}
       <style>
