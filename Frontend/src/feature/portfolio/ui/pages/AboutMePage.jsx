@@ -54,13 +54,15 @@ const AboutMePage = () => {
     <div className="min-h-screen w-full">
       {/* Toggle */}
       <div className="aboutme-top flex h-40 w-full items-center justify-center px-4 sm:h-48 md:h-60">
-        <div className="toggle w-fit rounded-full border">
+        <div className="toggle relative flex w-fit items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1.5 shadow-[0_0_30px_rgba(252,108,38,0.06)] backdrop-blur-xl sm:p-2">
           {toggleBtn.map((btn) => (
             <button
               key={btn.id}
               onClick={() => handleToggle(btn.id)}
-              className={`rounded-full px-6 py-2 text-xl sm:px-8 sm:text-2xl md:px-10 md:text-3xl lg:text-4xl ${
-                activeBtn === btn.id ? "bg-[#fc6d263d]" : ""
+              className={`relative z-10 rounded-full px-5 py-2.5 text-base font-medium tracking-wide transition-all duration-300 ease-out sm:px-8 sm:py-3 sm:text-lg md:px-10 md:text-xl ${
+                activeBtn === btn.id
+                  ? "border border-[#fc6c26]/30 bg-[#fc6c26]/15 text-[#fc6c26] shadow-[0_0_20px_rgba(252,108,38,0.12)]"
+                  : "border border-transparent text-white/45 hover:text-white/80"
               }`}
             >
               {btn.name}
@@ -68,7 +70,6 @@ const AboutMePage = () => {
           ))}
         </div>
       </div>
-
       {/* ABOUT ME */}
       {activeBtn === "me" && (
         <div className="aboutme-hero flex min-h-[calc(100vh-10rem)] w-full flex-col justify-start gap-12 px-5 pb-10 sm:min-h-[calc(100vh-12rem)] sm:px-8 md:min-h-[calc(100vh-15rem)] md:px-12 lg:flex-row lg:justify-between lg:gap-8 lg:px-20 xl:gap-16 xl:px-30">
