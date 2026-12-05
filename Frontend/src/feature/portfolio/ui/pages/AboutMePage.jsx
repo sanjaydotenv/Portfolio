@@ -236,8 +236,6 @@ const AboutMePage = () => {
       {/* SKILLS */}
       {activeBtn === "skills" && <AboutMeSkillsPage />}
 
-      {/* Marquee */}
-      <Marque />
     </div>
   );
 };

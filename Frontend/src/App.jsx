@@ -44,7 +44,7 @@ const App = () => {
           <TestinomialsPage />
         </section>
 
-        <section id="work">
+        <section id="projects">
           <ProjectPage />
         </section>
 

@@ -3,6 +3,7 @@ import Marque from "../components/Marque";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reviews from "../components/Reviews";
 import ReviewForm from "../components/ReviewForm";
+import realState from "../../../../assets/real-estate.png"
 
 import { FiArrowUpRight, FiX, FiMessageSquare } from "react-icons/fi";
 
@@ -98,8 +99,164 @@ const TestinomialsPage = () => {
             <Reviews />
           </div>
         ) : (
-          <div className="min-h-[400px] w-full rounded-2xl bg-red-100">
-            {/* Projects content */}
+          <div className="w-full">
+            {/* Projects Header */}
+            <div className="mb-10">
+              <h2 className="text-3xl font-semibold text-white sm:text-5xl">
+                Industries I <span className="text-[#fc6c26]">Work With.</span>
+              </h2>
+
+              <p className="mt-4 max-w-2xl text-base leading-7 text-white/50 sm:text-lg">
+                I create modern, conversion-focused digital experiences for
+                businesses in these industries.
+              </p>
+            </div>
+
+            {/* Projects Grid */}
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {/* Real Estate */}
+              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212] p-5 transition-all duration-300 hover:border-[#fc6c26]/40">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="text-sm text-white/40">
+                    01 / Real Estate
+                  </span>
+
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/50">
+                    Property
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
+                  <a href="https://estatefflow.vercel.app/" target="_blank">
+                    <img
+                    src={realState}
+                    alt="Real estate website project"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  </a>
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-2xl font-medium text-white">
+                    Real Estate Websites
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-white/50">
+                    Property listing platforms, property details, and modern
+                    real estate experiences.
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {[
+                      "Property Listings",
+                      "Property Details",
+                      "Responsive UI",
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-white/5 px-3 py-2 text-xs text-white/60"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Dental Clinic */}
+              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212] p-5 transition-all duration-300 hover:border-[#fc6c26]/40">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="text-sm text-white/40">
+                    02 / Dental Clinic
+                  </span>
+
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/50">
+                    Healthcare
+                  </span>
+                </div>
+
+                <div className="flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
+                  <img
+                    src="/projects/dental-clinic.png"
+                    alt="Dental clinic website project"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-2xl font-medium text-white">
+                    Dental Clinic Websites
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-white/50">
+                    Professional clinic websites designed to build trust and
+                    help patients discover dental services.
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {[
+                      "Clinic Services",
+                      "Appointment UI",
+                      "Patient Experience",
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-white/5 px-3 py-2 text-xs text-white/60"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Home & Decor */}
+              <div className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#121212] p-5 transition-all duration-300 hover:border-[#fc6c26]/40 md:col-span-2">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="text-sm text-white/40">
+                    03 / Home & Decor
+                  </span>
+
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/50">
+                    Interior
+                  </span>
+                </div>
+
+                <div className="flex h-64 items-center justify-center overflow-hidden rounded-2xl bg-[#1a1a1a]">
+                  <img
+                    src="/projects/home-decor.png"
+                    alt="Home and decor website project"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-2xl font-medium text-white">
+                    Home & Interior Websites
+                  </h3>
+
+                  <p className="mt-3 max-w-2xl text-sm leading-6 text-white/50">
+                    Elegant digital experiences for interior designers, home
+                    decor brands, and furniture businesses.
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {[
+                      "Interior Design",
+                      "Product Showcase",
+                      "Visual Experience",
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full bg-white/5 px-3 py-2 text-xs text-white/60"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </div>
@@ -156,10 +313,6 @@ const TestinomialsPage = () => {
         </div>
       )}
 
-      {/* Bottom Marquee */}
-      <div className="pointer-events-none relative mt-16 w-full">
-        <Marque />
-      </div>
 
       {/* Modal Animation */}
       <style>
