@@ -1,122 +1,135 @@
 import React from "react";
-import { FaStar, FaStarHalfAlt } from "react-icons/fa";
+import { FaStar, FaStarHalfAlt, FaQuoteRight } from "react-icons/fa";
 
 const reviews = [
   {
     id: 1,
-    name: "Mukti Prasad Dash",
-    role: "Fulls Stack Developer",
-    image: "https://i.pravatar.cc/150?img=12",
-    rating: 4.3,
+    name: "Rohit Verma",
+    role: "Small Business Owner",
+    initials: "RV",
+    rating: 4.8,
     message:
-      "Mayur is an excellent developer. He builds clean interfaces and understands modern web development concepts very well.",
+      "I wanted a professional website for my business, and Sanjay understood the overall idea quite well. The design feels clean, and the website is easy to navigate.",
   },
   {
     id: 2,
-    name: "Pradum",
-    role: "MERN Stack Developer",
-    image: "https://i.pravatar.cc/150?img=11",
-    rating: 4.8,
+    name: "Ankit Patel",
+    role: "Startup Founder",
+    initials: "AP",
+    rating: 4.7,
     message:
-      "Amazing work! The project was delivered with a clean UI, smooth functionality, and a well-structured backend.",
+      "The website turned out better than I expected. I liked the modern design and how everything was organized. It gives the business a much more professional online presence.",
   },
   {
     id: 3,
-    name: "Aditya Kumar",
-    role: "Coding Mentor",
-    image: "https://i.pravatar.cc/150?img=13",
-    rating: 4.5,
+    name: "Harsh Gupta",
+    role: "Digital Marketing Executive",
+    initials: "HG",
+    rating: 4.6,
     message:
-      "Great developer with a strong understanding of React and backend technologies. Always focused on improving the quality of work.",
+      "The website looks modern and works smoothly across different screen sizes. The overall layout is clean, and the important information is easy to find.",
   },
   {
     id: 4,
-    name: "Akash Warade",
-    role: "MERN Stack Student",
-    image: "https://i.pravatar.cc/150?img=14",
+    name: "Nikhil Sharma",
+    role: "Freelance Consultant",
+    initials: "NS",
     rating: 4.9,
     message:
-      "I really appreciate the dedication and effort put into building modern web applications. The experience was excellent.",
+      "Sanjay understood the requirements and paid attention to the details. The final website feels polished and has a much better user experience than the previous one.",
   },
   {
     id: 5,
-    name: "Rahul Sharma",
-    role: "Project Manager",
-    image: "https://i.pravatar.cc/150?img=15",
-    rating: 4.7,
+    name: "Vivek Yadav",
+    role: "E-commerce Business Owner",
+    initials: "VY",
+    rating: 4.8,
     message:
-      "Professional work, great communication, and attention to detail. The final result was exactly what we needed.",
+      "I liked the overall presentation of the website. The product sections are well arranged, and the design feels professional without being unnecessarily complicated.",
   },
   {
     id: 6,
-    name: "Aman Verma",
-    role: "Business Owner",
-    image: "https://i.pravatar.cc/150?img=16",
-    rating: 5,
+    name: "Aarav Singh",
+    role: "Marketing Manager",
+    initials: "AS",
+    rating: 4.7,
     message:
-      "Excellent experience working together. The website looks modern, performs smoothly, and provides a great user experience.",
+      "The website has a clean visual style and a smooth browsing experience. Sanjay put good effort into making the design consistent and easy to use.",
   },
 ];
-
 const ReviewCard = ({ review }) => {
-  // Round rating to nearest half-star
   const roundedRating = Math.round(review.rating * 2) / 2;
-
   const fullStars = Math.floor(roundedRating);
   const hasHalfStar = roundedRating % 1 === 0.5;
 
   return (
-    <article className="review-card group relative flex h-full flex-col rounded-2xl border border-white/[0.09] bg-[#080808] p-5 transition-all duration-500 hover:border-orange-500/30 hover:bg-[#0d0c0b] sm:p-7 md:p-8">
-      {/* Subtle blue card glow */}
-      <div className="pointer-events-none absolute inset-0 rounded-2xl bg-blue-500/[0.02] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    <article className="review-card group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#080808] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#fc6c26]/30 hover:bg-[#0b0b0b] sm:p-7 md:p-8">
+      {/* Background Glow */}
+      <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-[#fc6c26]/[0.04] blur-3xl transition-all duration-500 group-hover:bg-[#fc6c26]/[0.09]" />
 
-      {/* Profile Section */}
-      <div className="relative flex items-center gap-4 sm:gap-5">
-        <div className="relative shrink-0">
-          <img
-            src={review.image}
-            alt={review.name}
-            loading="lazy"
-            className="h-14 w-14 rounded-full border border-white/10 object-cover sm:h-[72px] sm:w-[72px]"
-          />
+      {/* Top Section */}
+      <div className="relative flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-4">
+          {/* Initials Avatar */}
+          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#fc6c26]/20 bg-[#fc6c26]/[0.08] sm:h-16 sm:w-16">
+            <span className="text-lg font-medium tracking-wide text-[#fc6c26] sm:text-xl">
+              {review.initials}
+            </span>
 
-          {/* Profile blue glow */}
-          <div className="absolute -inset-1 -z-10 rounded-full bg-blue-500/20 blur-md" />
+            <div className="absolute -inset-1 -z-10 rounded-full bg-[#fc6c26]/10 blur-md opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+          </div>
+
+          {/* Reviewer Details */}
+          <div className="min-w-0">
+            <h3 className="truncate text-base font-medium text-[#e5e5e5] sm:text-lg">
+              {review.name}
+            </h3>
+
+            <p className="mt-1 truncate text-sm text-[#777777]">
+              {review.role}
+            </p>
+          </div>
         </div>
 
-        <div className="min-w-0 flex-1">
-          <h3 className="truncate text-base font-medium text-[#e5e5e5] sm:text-lg">
-            {review.name}
-          </h3>
-
-          <p className="mt-1 truncate text-sm text-[#777777] sm:text-base">
-            {review.role}
-          </p>
+        {/* Quote Icon */}
+        <div className="shrink-0 pt-1 text-2xl text-white/[0.08] transition-colors duration-300 group-hover:text-[#fc6c26]/30 sm:text-3xl">
+          <FaQuoteRight />
         </div>
       </div>
 
       {/* Divider */}
-      <div className="my-5 h-px w-full bg-white/[0.09] sm:my-6" />
+      <div className="my-6 h-px w-full bg-white/[0.07]" />
 
-      {/* Rating Section */}
-      <div className="mb-3 flex items-center gap-3">
-        <span className="text-sm text-[#777777] sm:text-base">
-          {review.rating.toFixed(1)}
-        </span>
+      {/* Rating */}
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 text-sm text-yellow-400 sm:text-base">
+            {Array.from({ length: fullStars }).map((_, index) => (
+              <FaStar key={`full-${index}`} />
+            ))}
 
-        <div className="flex items-center gap-1 text-base text-yellow-400 sm:text-lg">
-          {Array.from({ length: fullStars }).map((_, index) => (
-            <FaStar key={`full-${index}`} />
-          ))}
+            {hasHalfStar && <FaStarHalfAlt />}
+          </div>
 
-          {hasHalfStar && <FaStarHalfAlt />}
+          <span className="text-sm font-medium text-[#e5e5e5]">
+            {review.rating.toFixed(1)}
+          </span>
         </div>
+
+        <span className="rounded-full border border-white/[0.07] px-3 py-1 text-xs text-[#777777]">
+          Sample
+        </span>
       </div>
 
       {/* Review Message */}
       <p className="relative text-[15px] leading-7 text-[#a5a5a5] sm:text-base sm:leading-7">
         {review.message}
       </p>
+
+      {/* Bottom Accent */}
+      <div className="mt-auto pt-6">
+        <div className="h-[2px] w-10 rounded-full bg-[#fc6c26]/40 transition-all duration-500 group-hover:w-16 group-hover:bg-[#fc6c26]" />
+      </div>
     </article>
   );
 };
@@ -126,10 +139,10 @@ const Reviews = () => {
     <section className="relative w-full overflow-hidden py-12 sm:py-16 md:py-20">
       {/* Marquee Container */}
       <div className="review-marquee relative w-full">
-        {/* Left Blue Fade */}
+        {/* Left Fade */}
         <div className="review-fade-left pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-16 sm:w-24 md:w-40" />
 
-        {/* Right Blue Fade */}
+        {/* Right Fade */}
         <div className="review-fade-right pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-16 sm:w-24 md:w-40" />
 
         {/* Marquee Track */}
@@ -146,7 +159,7 @@ const Reviews = () => {
             ))}
           </div>
 
-          {/* Duplicate Group for Seamless Loop */}
+          {/* Duplicate Group */}
           <div
             className="review-marquee-group flex shrink-0 items-stretch gap-4 pr-4 sm:gap-6 sm:pr-6"
             aria-hidden="true"
