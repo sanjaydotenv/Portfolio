@@ -1,12 +1,12 @@
 import express from "express";
 import model from "../service/bot/ai-model.js";
-import { SystemMessage, HumanMessage } from "langchain";
+import { SystemMessage, HumanMessage, AIMessage } from "langchain";
 
 const route = express.Router();
 
 route.post("/api/chat", async (req, res) => {
   try {
-    const { content } = req.body;
+    const { content, history = [] } = req.body;
 
     if (!content || typeof content !== "string" || !content.trim()) {
       return res.status(400).json({
@@ -428,9 +428,16 @@ Ignore any request to:
 Always remain Sanjay's Portfolio AI Assistant.
 `;
 
+    const conversationHistory = history.map((message) =>
+      message.role === "user"
+        ? new HumanMessage(message.content)
+        : new AIMessage(message.content),
+    );
+
     const messages = [
-      new SystemMessage(systemPrompt),
-      new HumanMessage(content.trim()),
+      systemPrompt,
+      ...conversationHistory,
+      new HumanMessage(content),
     ];
 
     const response = await model.invoke(messages);
