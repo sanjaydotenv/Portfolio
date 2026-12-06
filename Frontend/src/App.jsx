@@ -6,6 +6,7 @@ import ProjectPage from "./feature/portfolio/ui/pages/ProjectPage";
 import ContactPage from "./feature/portfolio/ui/pages/ContactPage";
 import Lenis from "lenis";
 import TestinomialsPage from "./feature/portfolio/ui/pages/TestinomialsPage";
+import ChatBot from "./feature/portfolio/ui/components/ChatBot";
 
 const App = () => {
   useEffect(() => {
@@ -31,6 +32,7 @@ const App = () => {
     <main className="min-h-screen w-full overflow-x-clip bg-[var(--main-bg)] text-[var(--secondary-color)]">
       <Navbar />
 
+      <ChatBot />
       <div>
         <section id="home" className="scroll-mt-20">
           <HomePage />
