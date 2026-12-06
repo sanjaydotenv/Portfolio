@@ -4,7 +4,7 @@ import { SystemMessage, HumanMessage, AIMessage } from "langchain";
 
 const route = express.Router();
 
-route.get("/api", () => {
+route.get("/api", (req,req) => {
   res.json({
     message: "Portfolio Chatbot API is running.",
   });
