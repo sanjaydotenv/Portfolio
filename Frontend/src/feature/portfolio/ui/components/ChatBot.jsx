@@ -5,7 +5,7 @@ import { MessageCircle, X, Send, Bot, GripVertical } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
-const API_URL = "http://localhost:3000/api/chat";
+const API_URL = "https://portfolio-4to0.onrender.com/api/chat";
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
