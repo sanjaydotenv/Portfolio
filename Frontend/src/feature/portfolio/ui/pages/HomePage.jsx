@@ -46,12 +46,13 @@ const HomePage = () => {
         opacity: 0,
         duration: 2,
       },
-      "-=1.4",
+      "-=1.5",
     );
   });
 
   return (
     <div className="relative h-screen min-h-[600px] w-full overflow-hidden pt-20">
+
       <div
         className={`
           absolute inset-0 z-0 overflow-hidden
@@ -88,6 +89,7 @@ const HomePage = () => {
           <Gradient1 />
         </div>
       </div>
+
 
       <div
         className="

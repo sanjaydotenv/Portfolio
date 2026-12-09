@@ -11,6 +11,7 @@ const AboutMePage = () => {
     { name: "Skills", id: "skills" },
   ];
 
+
   const mackDot = [
     { dotColor: "#DA2727" },
     { dotColor: "#DC7622" },
@@ -111,12 +112,14 @@ const AboutMePage = () => {
                   style={{ backgroundColor: color.dotColor }}
                   className="mack-dot h-2 w-2 shrink-0 rounded-full"
                 />
+
               ))}
 
               <p className="ml-1 text-[10px] sm:ml-2 sm:text-xs">
                 developer.js
               </p>
             </div>
+            
 
             {/* Code Area */}
             <div className="mack-center flex h-100 w-full p-2 sm:p-3">
